@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Disaster Rescue Management</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#182333;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}
+header{background:linear-gradient(120deg,#10243d,#174b67);color:white;padding:28px max(22px,calc((100% - 1180px)/2))}
+header h1{margin:0 0 7px;font-size:27px}header p{margin:0;color:#d8e7f0}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat,.panel{background:white;border:1px solid #e2e8f0;border-radius:13px;padding:17px;box-shadow:0 5px 18px #10243d0a}
+.stat strong{display:block;font-size:28px;color:#147b83}.stat span{color:#65758a;font-size:13px}
+.layout{display:grid;grid-template-columns:350px 1fr;gap:16px}.panel h2{font-size:18px;margin:0 0 14px}
+label{display:block;font-size:12px;font-weight:650;color:#536277;margin:10px 0 5px}
+input,select,textarea{width:100%;border:1px solid #d5deea;border-radius:8px;padding:10px;font:inherit;background:#fff}
+textarea{min-height:62px;resize:vertical}.btn{border:0;border-radius:8px;padding:10px 13px;background:#087e83;color:white;font-weight:650;cursor:pointer;margin-top:12px}
+.btn.secondary{background:#e7f0f3;color:#16465a}.btn.dark{background:#17364e}.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tab{border:1px solid #d8e1eb;background:#f7f9fc;border-radius:8px;padding:9px 12px;cursor:pointer}.tab.active{background:#17364e;color:white}
+.item{border:1px solid #e4eaf1;border-radius:9px;padding:12px;margin:8px 0;font-size:13px;line-height:1.55;overflow-wrap:anywhere}.item b{color:#17364e}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.actions select{max-width:180px}
+.note{color:#6b7a8e;font-size:12px;line-height:1.5}.message{margin:10px 0;padding:10px;border-radius:8px;background:#e8f5f2;color:#155b4e;font-size:13px;display:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><h1>Disaster Rescue & Emergency Management</h1><p>OOP semester project · C++ WebAssembly + browser interface</p></header>
+<main>
+<div class="stats"><div class="stat"><strong id="ec">0</strong><span>Emergencies</span></div><div class="stat"><strong id="vc">0</strong><span>Vehicles</span></div><div class="stat"><strong id="tc">0</strong><span>Victims</span></div></div>
+<div class="layout">
+<section class="panel"><h2>Register records</h2><div class="message" id="msg"></div>
+<label>Emergency ID</label><input id="eid" placeholder="E-101">
+<label>Emergency type</label><select id="etype"><option>Fire</option><option>Flood</option><option>Earthquake</option><option>Medical</option></select>
+<label>Location</label><input id="loc" placeholder="Area / city">
+<div class="row"><div><label>Severity (1–5)</label><select id="sev"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></div><div><label>Victim count</label><input id="count" type="number" min="0" value="0"></div></div>
+<label>Description</label><textarea id="desc" placeholder="Short details"></textarea><button class="btn" id="addE">Add emergency</button>
+<hr style="border:0;border-top:1px solid #edf0f5;margin:18px 0">
+<label>Vehicle ID</label><input id="vid" placeholder="V-101">
+<label>Vehicle type</label><select id="vtype"><option>Ambulance</option><option>Rescue Truck</option><option>Helicopter</option></select><button class="btn secondary" id="addV">Add vehicle</button>
+<hr style="border:0;border-top:1px solid #edf0f5;margin:18px 0">
+<label>Victim name</label><input id="vname" placeholder="Victim name"><label>Condition</label><select id="condition"><option>Stable</option><option>Needs medical attention</option><option>Critical</option></select><button class="btn secondary" id="addT">Add victim</button>
+<p class="note">Data is saved in this browser using local storage. Keep the same browser profile to see saved records.</p>
+<div class="actions"><button class="btn dark" id="save">Save data</button><button class="btn secondary" id="reset">Clear all</button></div>
+</section>
+<section class="panel"><div class="tabs"><button class="tab active" data-tab="emergencies">Emergencies</button><button class="tab" data-tab="vehicles">Vehicles</button><button class="tab" data-tab="victims">Victims</button></div>
+<div id="emergencies"><h2>Emergency register</h2><div id="elist"></div><div class="actions"><select id="assignE"></select><select id="assignV"></select><button class="btn" id="assign">Assign vehicle</button></div><div class="actions"><button class="btn secondary" id="start">Start selected</button><button class="btn secondary" id="complete">Complete selected</button></div></div>
+<div id="vehicles" hidden><h2>Vehicle resources</h2><div id="vlist"></div></div>
+<div id="victims" hidden><h2>Victim register</h2><div id="tlist"></div></div>
+<p class="note">Priority formula: severity × 10 + victim count × 2. This is an educational simulator, not a real emergency dispatch service.</p>
+</section></div></main>
+<script src="rescue.js"></script><script src="app.js"></script>
+</body></html>
